@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERATICATE — Fairmont & Euclid NW, Ward 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,400;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --ink: #1C1A16;
+  --red: #C0392B;
+  --red-dark: #922b21;
+  --muted: #6B6560;
+  --border: rgba(28,26,22,0.15);
+  --card: #FFFFFF;
+  --radius: 4px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); font-size: 15px; line-height: 1.6; }
+
+/* ── NAV ── */
+nav {
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--red);
+}
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; color: #fff; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: #fff; }
+.nav-toggle { display: none; background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+
+/* ── HERO ── */
+.hero { background: var(--cream); padding: 72px 40px 60px; text-align: center; border-bottom: 1px solid var(--border); }
+.hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 80px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; line-height: 1; margin-bottom: 18px; color: var(--ink); }
+.hero h1 span { color: var(--red); }
+.hero-sub { font-family: 'Source Serif 4', serif; font-style: italic; font-size: 19px; color: var(--muted); margin-bottom: 22px; }
+.hero-tag { display: inline-block; border: 1.5px solid var(--red); color: var(--red); font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 6px 20px; margin-bottom: 36px; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-red { background: var(--red); color: #fff; border: none; padding: 13px 30px; font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; border-radius: var(--radius); text-decoration: none; display: inline-block; }
+.btn-red:hover { background: var(--red-dark); }
+.btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: 12px 30px; font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; border-radius: var(--radius); text-decoration: none; display: inline-block; }
+.btn-outline:hover { background: var(--ink); color: #fff; }
+
+/* ── STATS BAR ── */
+.stats-bar { background: var(--ink); display: flex; justify-content: center; flex-wrap: wrap; }
+.stat-item { padding: 20px 36px; text-align: center; border-right: 0.5px solid rgba(255,255,255,0.1); }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--red); display: block; }
+.stat-label { font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+
+/* ── SECTIONS ── */
+.section { padding: 56px 40px; max-width: 940px; margin: 0 auto; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; color: var(--ink); }
+.section-rule { width: 36px; height: 2px; background: var(--red); margin: 10px 0 8px; }
+.section-sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+hr.div { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+/* ── MAP PLACEHOLDER ── */
+.map-placeholder {
+  background: #e8e4dc;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+}
+.map-placeholder i { font-size: 40px; color: var(--red); opacity: 0.5; }
+.map-placeholder h4 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--ink); }
+.map-placeholder p { font-size: 13px; max-width: 320px; text-align: center; line-height: 1.5; }
+.map-placeholder code { background: rgba(28,26,22,0.08); padding: 2px 8px; border-radius: 2px; font-size: 12px; color: var(--ink); }
+
+/* ── REPORT FORM ── */
+.report-wrap { background: var(--ink); border-radius: var(--radius); padding: 36px; color: #fff; }
+.report-wrap h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+.report-wrap .sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 24px; font-style: italic; font-family: 'Source Serif 4', serif; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-size: 10px; color: rgba(255,255,255,0.5); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+.form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 2px; padding: 10px 12px; color: #fff; font-size: 14px; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.15s; width: 100%; }
+.form-group input::placeholder { color: rgba(255,255,255,0.25); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--red); }
+.form-group select option { background: var(--ink); }
+.form-group textarea { resize: vertical; min-height: 80px; }
+.sighting-types { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.type-pill { padding: 5px 14px; border-radius: 2px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: rgba(255,255,255,0.6); font-size: 11px; cursor: pointer; font-family: 'DM Sans', sans-serif; letter-spacing: 0.5px; text-transform: uppercase; transition: all 0.15s; }
+.type-pill.active { background: var(--red); color: #fff; border-color: var(--red); }
+.submit-btn { background: var(--red); color: #fff; border: none; padding: 12px 32px; border-radius: 2px; font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; margin-top: 10px; }
+.submit-btn:hover { background: var(--red-dark); }
+
+/* ── TIPS ── */
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.tip-card { background: var(--cream); padding: 22px; }
+.tip-icon { font-size: 22px; color: var(--red); margin-bottom: 10px; }
+.tip-card h4 { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.tip-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ── CITY LINKS ── */
+.links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.link-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; transition: border-color 0.15s; }
+.link-card:hover { border-color: var(--red); }
+.link-icon { width: 38px; height: 38px; border-radius: 2px; background: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 17px; color: #fff; flex-shrink: 0; }
+.link-card h4 { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.link-card p { font-size: 12px; color: var(--muted); }
+
+/* ── ACTIONS & COSTS ── */
+.totals-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 24px; }
+.total-cell { background: var(--ink); padding: 18px 16px; text-align: center; }
+.total-cell.light { background: var(--card); }
+.total-num { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--red); display: block; margin-bottom: 3px; }
+.total-label { font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+.total-cell.light .total-label { color: var(--muted); }
+.progress-wrap { margin-bottom: 24px; }
+.progress-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.progress-header span { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+.progress-header strong { font-family: 'Playfair Display', serif; font-size: 15px; }
+.progress-track { height: 8px; background: rgba(28,26,22,0.1); border-radius: 2px; overflow: hidden; margin-bottom: 6px; }
+.progress-fill { height: 100%; background: var(--red); border-radius: 2px; width: 74%; }
+.progress-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.tab-row { display: flex; border: 1px solid var(--border); border-radius: 4px 4px 0 0; overflow: hidden; }
+.tab-btn { flex: 1; padding: 11px 8px; font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; background: var(--cream); border: none; border-right: 1px solid var(--border); color: var(--muted); font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.tab-btn:last-child { border-right: none; }
+.tab-btn.active { background: var(--ink); color: #fff; }
+.tab-content { display: none; border: 1px solid var(--border); border-top: none; border-radius: 0 0 4px 4px; overflow: hidden; }
+.tab-content.active { display: block; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--card); }
+thead tr { background: var(--cream); border-bottom: 1px solid var(--border); }
+thead th { padding: 10px 14px; font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); text-align: left; }
+tbody tr { border-bottom: 0.5px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #faf8f4; }
+tbody td { padding: 11px 14px; vertical-align: middle; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 2px; font-size: 10px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
+.badge-done { background: #d5e8d4; color: #2a5c28; }
+.badge-ongoing { background: #fde0de; color: #922b21; }
+.badge-planned { background: #dce8f5; color: #1a4a7a; }
+.who-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+.who-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.donor-bar { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--card); }
+.donor-row { display: flex; align-items: center; gap: 12px; }
+.donor-name { font-size: 13px; font-weight: 500; min-width: 130px; }
+.donor-track { flex: 1; height: 6px; background: rgba(28,26,22,0.08); border-radius: 2px; overflow: hidden; }
+.donor-fill { height: 100%; border-radius: 2px; background: var(--red); }
+.donor-amt { font-size: 13px; font-weight: 500; min-width: 48px; text-align: right; }
+.donor-pct { font-size: 11px; color: var(--muted); min-width: 34px; text-align: right; }
+
+/* ── UPDATES FEED ── */
+.feed { display: flex; flex-direction: column; }
+.feed-item { background: var(--card); border: 1px solid var(--border); border-bottom: none; padding: 18px 20px; display: flex; gap: 18px; align-items: flex-start; }
+.feed-item:last-child { border-bottom: 1px solid var(--border); }
+.feed-date { font-size: 11px; color: var(--muted); white-space: nowrap; min-width: 52px; letter-spacing: 0.5px; text-transform: uppercase; padding-top: 2px; }
+.feed-content h4 { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.feed-content p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.feed-tag { display: inline-block; padding: 2px 10px; border-radius: 2px; font-size: 10px; font-weight: 500; margin-top: 7px; letter-spacing: 1px; text-transform: uppercase; }
+.tag-win { background: #d5e8d4; color: #2a5c28; }
+.tag-alert { background: #fde0de; color: #922b21; }
+.tag-info { background: #dce8f5; color: #1a4a7a; }
+
+/* ── DONATE CTA ── */
+.donate-section { background: var(--ink); padding: 56px 40px; text-align: center; }
+.donate-section h2 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; color: #fff; margin-bottom: 8px; }
+.donate-section h2 span { color: var(--red); }
+.donate-section p { font-family: 'Source Serif 4', serif; font-style: italic; color: rgba(255,255,255,0.6); font-size: 16px; margin-bottom: 28px; }
+.donate-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.donate-note { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 16px; font-family: 'Source Serif 4', serif; font-style: italic; }
+
+/* ── FOOTER ── */
+footer { background: var(--ink); border-top: 2px solid var(--red); color: rgba(255,255,255,0.45); text-align: center; padding: 28px 40px; font-size: 12px; letter-spacing: 0.5px; }
+footer strong { color: rgba(255,255,255,0.8); }
+footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+footer a:hover { color: #fff; }
+
+/* ── TOAST ── */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--ink); color: #fff; padding: 12px 28px; border-radius: 2px; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; transition: transform 0.3s; z-index: 999; border-left: 3px solid var(--red); pointer-events: none; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ── MOBILE ── */
+@media (max-width: 680px) {
+  nav { padding: 12px 20px; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 52px; left: 0; right: 0; background: var(--ink); padding: 16px 20px; gap: 16px; border-bottom: 2px solid var(--red); }
+  .nav-links.open { display: flex; }
+  .nav-toggle { display: block; }
+  .hero { padding: 48px 20px 40px; }
+  .hero h1 { font-size: 48px; }
+  .section { padding: 40px 20px; }
+  .form-row { grid-template-columns: 1fr; }
+  .stat-item { padding: 16px 20px; }
+  .donate-section { padding: 40px 20px; }
+  footer { padding: 24px 20px; }
+  .totals-row { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">E<span>RAT</span>ICATE</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle menu">
+    <i class="ti ti-menu-2"></i>
+  </button>
+  <ul class="nav-links">
+    <li><a href="#map">Map</a></li>
+    <li><a href="#report">Report</a></li>
+    <li><a href="#actions">Actions</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#links">City Links</a></li>
+    <li><a href="#updates">Updates</a></li>
+    <li><a href="#donate" style="color:var(--red);">Donate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Fairmont &amp; Euclid NW — Ward 1</div>
+  <h1>E<span>RAT</span>ICATE</h1>
+  <div class="hero-sub">Your neighbors are fighting back. Join us.</div>
+  <div class="hero-tag">The Rat Hunters</div>
+  <div class="hero-btns">
+    <a href="#report" class="btn-red"><i class="ti ti-alert-triangle" style="font-size:13px;margin-right:6px;vertical-align:-1px"></i>Report a Sighting</a>
+    <a href="#map" class="btn-outline">View the Heat Map</a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num" id="s-reports">47</span><span class="stat-label">Reports This Month</span></div>
+  <div class="stat-item"><span class="stat-num">12</span><span class="stat-label">Active Hot Spots</span></div>
+  <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">311 Cases Open</span></div>
+  <div class="stat-item"><span class="stat-num">86</span><span class="stat-label">Neighbors Enrolled</span></div>
+</div>
+
+<!-- MAP -->
+<section id="map">
+  <hr class="div">
+  <div class="section">
+    <div class="section-title">Sighting Map</div>
+    <div class="section-rule"></div>
+    <p class="section-sub">Where activity has been reported. Replace the placeholder below with your Google Maps embed.</p>
+    <div class="map-placeholder">
+      <i class="ti ti-map-pin"></i>
+      <h4>Google Maps Embed Goes Here</h4>
+      <p>Go to Google Maps → Share → Embed a map → Copy the iframe code and paste it here in place of this block.</p>
+      <code>&lt;!-- paste your Google Maps iframe here --&gt;</code>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- REPORT FORM -->
+<section id="report">
+  <div class="section">
+    <div class="section-title">Report a Sighting</div>
+    <div class="section-rule"></div>
+    <p class="section-sub">Every report helps build a clearer picture. Takes 60 seconds.</p>
+    <div class="report-wrap">
+      <h3>Submit a Sighting</h3>
+      <div class="sub">Your info stays private. We use it only to map activity and file 311 requests.</div>
+      <div style="margin-bottom:14px;">
+        <p style="font-size:10px;color:rgba(255,255,255,0.5);font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">What did you see?</p>
+        <div class="sighting-types">
+          <button class="type-pill active" onclick="togglePill(this)">Live rat</button>
+          <button class="type-pill" onclick="togglePill(this)">Dead rat</button>
+          <button class="type-pill" onclick="togglePill(this)">Burrow/nest</button>
+          <button class="type-pill" onclick="togglePill(this)">Droppings</button>
+          <button class="type-pill" onclick="togglePill(this)">Gnaw damage</button>
+          <button class="type-pill" onclick="togglePill(this)">Other signs</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Nearest address or intersection</label><input type="text" placeholder="e.g. 200 Euclid St NW"></div>
+        <div class="form-group"><label>Date</label><input type="date"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Time of day</label>
+          <select><option>Early morning (5–9am)</option><option>Daytime (9am–5pm)</option><option selected>Evening (5–9pm)</option><option>Night (9pm–5am)</option></select>
+        </div>
+        <div class="form-group">
+          <label>Activity level</label>
+          <select><option>1 rat</option><option>2–3 rats</option><option>4+ rats (infestation)</option></select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;"><label>Additional details (optional)</label><textarea placeholder="Near trash cans, a garden, alley, parked car..."></textarea></div>
+      <div class="form-row" style="margin-bottom:0;">
+        <div class="form-group"><label>Your name (optional)</label><input type="text" placeholder="First name is fine"></div>
+        <div class="form-group"><label>Email for updates (optional)</label><input type="email" placeholder="you@example.com"></div>
+      </div>
+      <button class="submit-btn" onclick="submitReport()"><i class="ti ti-send" style="font-size:13px;margin-right:6px;vertical-align:-1px"></i>Submit Report</button>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ACTIONS & COSTS -->
+<section id="actions">
+  <div class="section">
+    <div class="section-title">Actions &amp; Transparency</div>
+    <div class="section-rule"></div>
+    <p class="section-sub">Every dollar and every action, accounted for. Updated weekly by the Rat Hunters.</p>
+
+    <div class="totals-row">
+      <div class="total-cell"><span class="total-num">$312</span><span class="total-label">Total Spent</span></div>
+      <div class="total-cell"><span class="total-num">$185</span><span class="total-label">Donated</span></div>
+      <div class="total-cell"><span class="total-num">$127</span><span class="total-label">Out of Pocket</span></div>
+      <div class="total-cell light"><span class="total-num">23</span><span class="total-label">Actions Taken</span></div>
+      <div class="total-cell light"><span class="total-num">47</span><span class="total-label">Rats Removed</span></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-header"><span>Donations toward next supply run</span><strong>$185 of $250 goal</strong></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <div class="progress-foot"><span>$65 still needed</span><span>Next run: June 1</span></div>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="showTab('actions-log',this)">Actions Log</button>
+      <button class="tab-btn" onclick="showTab('costs',this)">Cost Breakdown</button>
+      <button class="tab-btn" onclick="showTab('donors',this)">Donors</button>
+    </div>
+
+    <div class="tab-content active" id="tab-actions-log">
+      <table>
+        <thead><tr><th>Date</th><th>Action</th><th>Who</th><th>Status</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap;color:var(--muted);font-size:12px;">May 22</td><td>DC Rodent Control bait station placement — alley behind 100–130 Euclid</td><td><div class="who-tag"><div class="who-dot" style="background:#185FA5;"></div>City (311)</div></td><td><span class="badge badge-done">Done</span></td><td>6 stations placed</td></tr>
+          <tr><td style="white-space:nowrap;color:var(--muted);font-size:12px;">May 20</td><td>Bucket trap restock &amp; dead rat disposal (morning sweep)</td><td><div class="who-tag"><div class="who-dot" style="background:#C0392B;"></div>Maria R.</div></td><td><span class="badge badge-done">Done</span></td><td>4 rats removed</td></tr>
+          <tr><td style="white-space:nowrap;color:var(--muted);font-size:12px;">May 19</td><td>LiphaTech bait block refresh — 8 stations along alley</td><td><div class="who-tag"><div class="who-dot" style="background:#C0392B;"></div>James T.</div></td><td><span class="badge badge-done">Done</span></td><td>Bait taken at 5 stations</td></tr>
+          <tr><td style="white-space:nowrap;color:var(--muted);font-size:12px;">May 17</td><td>Vacant lot complaint filed with DMPED (Oak &amp; 3rd)</td><td><div class="who-tag"><div class="who-dot" style="background:#C0392B;"></div>Maria R.</div></td><td><span class="badge badge-ongoing">Pending</span></td><td>Case #DC-2025-4471</td></tr>
+          <tr><td style="white-space:nowrap;color:var(--muted);font-size:12px;">May 15</td><td>Morning sweep &amp; trap check — full alley</td><td><div class="who-tag"><div class="who-dot" style="background:#C0392B;"></div>James T.</div></td><td><span class="badge badge-done">Done</span></td><td>7 rats removed</td></tr>
+          <tr><td style="white-space:nowrap;color:var(--muted);font-size:12px;">May 12</td><td>Block outreach — door-to-door bin lid check, 34 homes visited</td><td><div class="who-tag"><div class="who-dot" style="background:#3B6D11;"></div>Neighbors</div></td><td><span class="badge badge-done">Done</span></td><td>12 bins secured</td></tr>
+          <tr><td style="white-space:nowrap;color:var(--muted);font-size:12px;">May 10</td><td>Initial trap deployment — 6 bucket traps set in alley</td><td><div class="who-tag"><div class="who-dot" style="background:#C0392B;"></div>Maria R.</div></td><td><span class="badge badge-done">Done</span></td><td>First catches within 24h</td></tr>
+          <tr><td style="white-space:nowrap;color:var(--muted);font-size:12px;">June 1</td><td>Next full supply run — bait, traps, gloves</td><td><div class="who-tag"><div class="who-dot" style="background:#888;"></div>TBD</div></td><td><span class="badge badge-planned">Planned</span></td><td>Needs $65 more in donations</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tab-content" id="tab-costs">
+      <table>
+        <thead><tr><th>Item</th><th>Date</th><th>Cost</th><th>Paid by</th><th>Covered by donations</th></tr></thead>
+        <tbody>
+          <tr><td>LiphaTech Takedown II Soft Bait 4 lb (×2)</td><td style="color:var(--muted);font-size:12px;white-space:nowrap;">May 9</td><td style="font-weight:500;">$78</td><td><div class="who-tag"><div class="who-dot" style="background:#C0392B;"></div>Maria R.</div></td><td style="color:#2a5c28;font-weight:500;">Yes — $78</td></tr>
+          <tr><td>Bucket traps ×6</td><td style="color:var(--muted);font-size:12px;white-space:nowrap;">May 9</td><td style="font-weight:500;">$54</td><td><div class="who-tag"><div class="who-dot" style="background:#C0392B;"></div>James T.</div></td><td style="color:#2a5c28;font-weight:500;">Yes — $54</td></tr>
+          <tr><td>Rubber gloves &amp; disposal bags (bulk)</td><td style="color:var(--muted);font-size:12px;white-space:nowrap;">May 9</td><td style="font-weight:500;">$22</td><td><div class="who-tag"><div class="who-dot" style="background:#C0392B;"></div>Maria R.</div></td><td style="color:#2a5c28;font-weight:500;">Yes — $22</td></tr>
+          <tr><td>Bait station lock boxes ×4</td><td style="color:var(--muted);font-size:12px;white-space:nowrap;">May 14</td><td style="font-weight:500;">$48</td><td><div class="who-tag"><div class="who-dot" style="background:#C0392B;"></div>James T.</div></td><td style="color:#922b21;">Partial — $31</td></tr>
+          <tr><td>LiphaTech Takedown II Soft Bait 4 lb (restock)</td><td style="color:var(--muted);font-size:12px;white-space:nowrap;">May 18</td><td style="font-weight:500;">$39</td><td><div class="who-tag"><div class="who-dot" style="background:#C0392B;"></div>Maria R.</div></td><td style="color:#922b21;">No — out of pocket</td></tr>
+          <tr><td>Flyer printing &amp; distribution (100 copies)</td><td style="color:var(--muted);font-size:12px;white-space:nowrap;">May 5</td><td style="font-weight:500;">$28</td><td><div class="who-tag"><div class="who-dot" style="background:#3B6D11;"></div>Neighbor</div></td><td style="color:#922b21;">Donated in-kind</td></tr>
+          <tr><td>Additional traps ×4 + replacement parts</td><td style="color:var(--muted);font-size:12px;white-space:nowrap;">May 21</td><td style="font-weight:500;">$43</td><td><div class="who-tag"><div class="who-dot" style="background:#C0392B;"></div>James T.</div></td><td style="color:#922b21;">No — out of pocket</td></tr>
+          <tr style="background:#faf8f4;"><td style="font-weight:500;">Total</td><td></td><td style="font-weight:700;font-family:'Playfair Display',serif;font-size:15px;">$312</td><td></td><td style="color:#2a5c28;font-weight:500;">$185 covered</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tab-content" id="tab-donors">
+      <div class="donor-bar">
+        <div class="donor-row"><span class="donor-name">Anonymous</span><div class="donor-track"><div class="donor-fill" style="width:100%;"></div></div><span class="donor-amt">$60</span><span class="donor-pct">32%</span></div>
+        <div class="donor-row"><span class="donor-name">Sarah K.</span><div class="donor-track"><div class="donor-fill" style="width:67%;"></div></div><span class="donor-amt">$40</span><span class="donor-pct">22%</span></div>
+        <div class="donor-row"><span class="donor-name">David &amp; Priya M.</span><div class="donor-track"><div class="donor-fill" style="width:50%;"></div></div><span class="donor-amt">$30</span><span class="donor-pct">16%</span></div>
+        <div class="donor-row"><span class="donor-name">Anonymous</span><div class="donor-track"><div class="donor-fill" style="width:42%;background:#8A4030;"></div></div><span class="donor-amt">$25</span><span class="donor-pct">14%</span></div>
+        <div class="donor-row"><span class="donor-name">Tom B.</span><div class="donor-track"><div class="donor-fill" style="width:25%;background:#8A4030;"></div></div><span class="donor-amt">$15</span><span class="donor-pct">8%</span></div>
+        <div class="donor-row"><span class="donor-name">Lin F.</span><div class="donor-track"><div class="donor-fill" style="width:25%;background:#8A4030;"></div></div><span class="donor-amt">$15</span><span class="donor-pct">8%</span></div>
+      </div>
+    </div>
+
+    <p style="font-size:11px;color:var(--muted);margin-top:14px;font-style:italic;font-family:'Source Serif 4',serif;">All figures self-reported by the Rat Hunters. Receipts available on request. Last updated May 23, 2025.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="section">
+    <div class="section-title">Prevention Tips</div>
+    <div class="section-rule"></div>
+    <p class="section-sub">Simple actions that make a real difference on our block.</p>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-icon"><i class="ti ti-trash-x"></i></div><h4>Secure your bins</h4><p>Use bins with locking lids. Rats can lift loose-fitting lids easily overnight.</p></div>
+      <div class="tip-card"><div class="tip-icon"><i class="ti ti-clock"></i></div><h4>Put trash out late</h4><p>Bring bins out the morning of pickup, not the night before — especially in summer.</p></div>
+      <div class="tip-card"><div class="tip-icon"><i class="ti ti-plant-2"></i></div><h4>Tidy your yard</h4><p>Clear clutter, woodpiles, and dense shrubs where rats love to nest and hide.</p></div>
+      <div class="tip-card"><div class="tip-icon"><i class="ti ti-tool"></i></div><h4>Seal entry points</h4><p>Cover gaps larger than ¼ inch with steel wool or metal flashing — not foam.</p></div>
+      <div class="tip-card"><div class="tip-icon"><i class="ti ti-apple"></i></div><h4>No food outside</h4><p>Bird feeders, fallen fruit, and pet food left out are major attractants.</p></div>
+      <div class="tip-card"><div class="tip-icon"><i class="ti ti-users"></i></div><h4>Tell your neighbors</h4><p>Rat prevention only works when everyone on the block participates together.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- CITY LINKS -->
+<section id="links">
+  <div class="section">
+    <div class="section-title">City Resources</div>
+    <div class="section-rule"></div>
+    <p class="section-sub">Official channels to report and get help — these work when we file together.</p>
+    <div class="links-grid">
+      <a class="link-card" href="https://311.dc.gov" target="_blank" rel="noopener"><div class="link-icon"><i class="ti ti-phone"></i></div><div><h4>DC 311 — File a complaint</h4><p>Official rodent control request</p></div></a>
+      <a class="link-card" href="https://dchealth.dc.gov/rodent" target="_blank" rel="noopener"><div class="link-icon"><i class="ti ti-building-community"></i></div><div><h4>DC Rodent Control Program</h4><p>Free inspections &amp; baiting services</p></div></a>
+      <a class="link-card" href="https://dpw.dc.gov" target="_blank" rel="noopener"><div class="link-icon"><i class="ti ti-truck"></i></div><div><h4>DC Dept. of Public Works</h4><p>Bulk trash &amp; illegal dumping reports</p></div></a>
+      <a class="link-card" href="https://dmped.dc.gov" target="_blank" rel="noopener"><div class="link-icon"><i class="ti ti-map-2"></i></div><div><h4>Vacant Property Registry</h4><p>Report neglected lots attracting pests</p></div></a>
+      <a class="link-card" href="https://anc1e06.com" target="_blank" rel="noopener"><div class="link-icon"><i class="ti ti-speakerphone"></i></div><div><h4>ANC Commissioner — Ward 1</h4><p>Escalate via anc1e06.com</p></div></a>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- UPDATES FEED -->
+<section id="updates">
+  <div class="section">
+    <div class="section-title">Block Updates</div>
+    <div class="section-rule"></div>
+    <p class="section-sub">News, wins, and alerts from the Eraticate community.</p>
+    <div class="feed">
+      <div class="feed-item"><div class="feed-date">May 22</div><div class="feed-content"><h4>City baited the alley behind 100–130 Euclid</h4><p>After 14 combined 311 reports, DC rodent control visited and placed bait stations. Follow up in 2 weeks if activity continues.</p><span class="feed-tag tag-win">Win</span></div></div>
+      <div class="feed-item"><div class="feed-date">May 18</div><div class="feed-content"><h4>New hotspot: vacant lot on Oak &amp; 3rd</h4><p>Multiple neighbors reported a spike. We've filed a complaint with DMPED and a separate 311 rodent request.</p><span class="feed-tag tag-alert">Alert</span></div></div>
+      <div class="feed-item"><div class="feed-date">May 10</div><div class="feed-content"><h4>DC DPW offering discounted rat-resistant bins</h4><p>Block associations can order them at a reduced cost. Order link shared on the group chat.</p><span class="feed-tag tag-info">Info</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE CTA -->
+<div class="donate-section" id="donate">
+  <h2>Help E-<span>RAT</span>-ICATE Our Block</h2>
+  <p>Every dollar goes directly to rat bait and trap supplies.</p>
+  <div class="donate-btns">
+    <a href="https://venmo.com" target="_blank" class="btn-red"><i class="ti ti-heart" style="font-size:13px;margin-right:6px;vertical-align:-1px"></i>Donate via Venmo</a>
+    <a href="#" class="btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);" onclick="alert('Add your drop-off address here!')">Drop Off Bait</a>
+  </div>
+  <div class="donate-note">The best bait we've found: LiphaTech Takedown II Soft Bait 4 lbs. Drop-offs welcome!</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>ERATICATE</strong> · Fairmont &amp; Euclid NW — Ward 1 · Washington, DC<br>
+  <span style="margin-top:6px;display:block;">Organized with support from ANC Commissioner Josh Jacobson · <a href="https://anc1e06.com">anc1e06.com</a></span>
+</footer>
+
+<div class="toast" id="toast"><i class="ti ti-check" style="margin-right:8px"></i>Report submitted — thank you!</div>
+
+<script>
+function togglePill(el) { el.classList.toggle('active'); }
+
+function submitReport() {
+  var c = document.getElementById('s-reports');
+  c.textContent = parseInt(c.textContent) + 1;
+  var t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 3000);
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.tab-content').forEach(function(c){ c.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+</script>
+</body>
+</html>
